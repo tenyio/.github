@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 600 300">
-  <rect width="600" height="300" fill="#f5f6f8"/>
+  <rect width="600" height="300" fill="#ffffff"/>
   <g text-anchor="middle" font-family="Arial, sans-serif">
     <text x="300" y="155" font-size="120" font-weight="700" letter-spacing="-4" fill="#18181b">tenyio<tspan fill="#2563eb">.</tspan></text>
     <text x="300" y="205" font-size="26" fill="#52525b">Beyond the Code.</text>
