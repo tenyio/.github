@@ -1,5 +1,6 @@
 """Publish the public organization badges without adding commits to main."""
 import base64
+from datetime import datetime, timedelta
 from html import escape
 import json
 import os
@@ -7,6 +8,7 @@ import re
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 ORG, REPO = os.environ["GITHUB_REPOSITORY"].split("/")
 TOKEN = os.environ["GITHUB_TOKEN"]
@@ -39,12 +41,6 @@ def pages(path, **params):
         page += 1
 
 
-def count(path, **params):
-    data, links = github(path, dict(params, per_page=1))
-    last = re.search(r'[?&]page=(\d+)>; rel="last"', links)
-    return (int(last[1]) if last else len(data)), data
-
-
 def docker_pulls():
     image = os.getenv("PROFILE_DOCKER_IMAGE", "")
     if not image:
@@ -71,21 +67,17 @@ def build_status(release):
 
 
 def collect():
-    members, _ = count(f"/orgs/{ORG}/public_members")
-    pulls = commits = 0
     dates = []
     for repository in pages(f"/orgs/{ORG}/repos", type="public"):
         if repository["private"]:
             continue
         path = "/repos/" + repository["full_name"]
-        pulls += count(path + "/pulls", state="all")[0]
         try:
-            total, head = count(path + "/commits", sha=repository["default_branch"])
+            head, _ = github(path + "/commits", {"sha": repository["default_branch"], "per_page": 1})
         except HTTPError as error:
             if error.code != 409:  # Empty repository.
                 raise
         else:
-            commits += total
             dates.extend(commit["commit"]["committer"]["date"] for commit in head)
 
     try:
@@ -99,15 +91,25 @@ def collect():
     docker = docker_pulls()
     build = build_status(release)
     return [
-        [("public members", f"{members:,}", "#2563eb"), ("pull requests", f"{pulls:,}", "#0969da"),
-         ("commits", f"{commits:,}", "#2563eb")],
         [("release", release, "#e36b2c"), ("docker pulls", docker, "#0077a8"),
-         ("last commit", max(dates)[:10] if dates else "none", "#409700"), build],
+         ("last commit", last_commit_label(max(dates)) if dates else "none", "#409700"), build],
     ]
 
 
+def last_commit_label(timestamp, today=None):
+    timezone = ZoneInfo("Asia/Shanghai")
+    commit_day = datetime.fromisoformat(timestamp).astimezone(timezone).date()
+    if today is None:
+        today = datetime.now(timezone).date()
+    if commit_day == today:
+        return "today"
+    if commit_day == today - timedelta(days=1):
+        return "yesterday"
+    return commit_day.isoformat()
+
+
 def render(rows):
-    height = 52
+    height = 22 + 28 * (len(rows) - 1)
     sizes = [[(len(label) * 7 + 14, len(value) * 7 + 14) for label, value, _ in row] for row in rows]
     widths = [sum(left + right for left, right in row) + 6 * (len(row) - 1) for row in sizes]
     width = max(widths)
