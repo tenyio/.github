@@ -5,15 +5,14 @@ import json
 import os
 import re
 from urllib.error import HTTPError
-from urllib.parse import quote, urlencode
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 ORG, REPO = os.environ["GITHUB_REPOSITORY"].split("/")
 TOKEN = os.environ["GITHUB_TOKEN"]
 BADGE_BRANCH = "profile-badges"
 FILE = "activity.svg"
-# Docker Desktop confirmed a completed build exporting the published image on this date.
-LOCAL_BUILD_VERIFIED = "2026-12-15"
+PROJECT = f"/repos/{ORG}/zelior"
 
 
 def github(path, params=None, method="GET", body=None):
@@ -56,22 +55,15 @@ def docker_pulls():
         return f'{json.load(response)["pull_count"]:,}'
 
 
-def build_status():
-    repo = os.getenv("PROFILE_BUILD_REPO", "")
-    workflow = os.getenv("PROFILE_BUILD_WORKFLOW", "")
-    if not repo or not workflow:
-        return "local build", f"passing {LOCAL_BUILD_VERIFIED}", "#409700"
-    if not re.fullmatch(r"[A-Za-z0-9_.-]+", repo):
-        raise ValueError("PROFILE_BUILD_REPO must be a repository name in the organization")
-    settings, _ = github(f"/repos/{ORG}/{repo}")
-    if settings["private"]:
-        raise ValueError("A public build badge requires a public repository")
-    data, _ = github(f"/repos/{ORG}/{repo}/actions/workflows/{quote(workflow, safe='')}/runs", {
-        "per_page": 1, "branch": settings["default_branch"],
-    })
-    if not data["workflow_runs"]:
+def build_status(release):
+    if release == "none":
         return "build", "no runs", "#737373"
-    run = data["workflow_runs"][0]
+    data, _ = github(f"{PROJECT}/actions/workflows/docker.yml/runs", {
+        "per_page": 100, "event": "release",
+    })
+    run = next((item for item in data["workflow_runs"] if item["head_branch"] == release), None)
+    if not run:
+        return "build", "no runs", "#737373"
     state = run["conclusion"] if run["status"] == "completed" else run["status"]
     value = {"success": "passing", "failure": "failing"}.get(state, state or "unknown")
     color = {"passing": "#409700", "failing": "#c73335"}.get(value, "#737373")
@@ -82,7 +74,6 @@ def collect():
     members, _ = count(f"/orgs/{ORG}/public_members")
     pulls = commits = 0
     dates = []
-    releases = []
     for repository in pages(f"/orgs/{ORG}/repos", type="public"):
         if repository["private"]:
             continue
@@ -96,11 +87,17 @@ def collect():
         else:
             commits += total
             dates.extend(commit["commit"]["committer"]["date"] for commit in head)
-        releases.extend(item for item in pages(path + "/releases") if item.get("published_at"))
 
-    release = max(releases, key=lambda item: item["published_at"])["tag_name"] if releases else "none"
+    try:
+        latest, _ = github(f"{PROJECT}/releases/latest")
+    except HTTPError as error:
+        if error.code != 404:
+            raise
+        release = "none"
+    else:
+        release = latest["tag_name"]
     docker = docker_pulls()
-    build = build_status()
+    build = build_status(release)
     return [
         [("public members", f"{members:,}", "#2563eb"), ("pull requests", f"{pulls:,}", "#0969da"),
          ("commits", f"{commits:,}", "#2563eb")],
