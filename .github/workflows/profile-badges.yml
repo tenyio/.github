@@ -1,0 +1,32 @@
+name: Refresh profile badges
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/profile-badges.yml'
+      - 'profile/**'
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-badges
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3 profile/refresh_badges.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_DOCKER_IMAGE: ${{ vars.PROFILE_DOCKER_IMAGE }}
+          PROFILE_BUILD_REPO: ${{ vars.PROFILE_BUILD_REPO }}
+          PROFILE_BUILD_WORKFLOW: ${{ vars.PROFILE_BUILD_WORKFLOW }}
