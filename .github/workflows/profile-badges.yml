@@ -27,6 +27,6 @@ jobs:
       - run: python3 profile/refresh_badges.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          PROFILE_DOCKER_IMAGE: ${{ vars.PROFILE_DOCKER_IMAGE }}
+          PROFILE_DOCKER_IMAGE: ${{ vars.PROFILE_DOCKER_IMAGE || 'tenyon/zelior' }}
           PROFILE_BUILD_REPO: ${{ vars.PROFILE_BUILD_REPO }}
           PROFILE_BUILD_WORKFLOW: ${{ vars.PROFILE_BUILD_WORKFLOW }}

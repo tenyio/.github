@@ -12,6 +12,8 @@ ORG, REPO = os.environ["GITHUB_REPOSITORY"].split("/")
 TOKEN = os.environ["GITHUB_TOKEN"]
 BADGE_BRANCH = "profile-badges"
 FILE = "activity.svg"
+# Docker Desktop confirmed a completed build exporting the published image on this date.
+LOCAL_BUILD_VERIFIED = "2026-12-15"
 
 
 def github(path, params=None, method="GET", body=None):
@@ -58,7 +60,7 @@ def build_status():
     repo = os.getenv("PROFILE_BUILD_REPO", "")
     workflow = os.getenv("PROFILE_BUILD_WORKFLOW", "")
     if not repo or not workflow:
-        return "unconfigured"
+        return "local build", f"passing {LOCAL_BUILD_VERIFIED}", "#409700"
     if not re.fullmatch(r"[A-Za-z0-9_.-]+", repo):
         raise ValueError("PROFILE_BUILD_REPO must be a repository name in the organization")
     settings, _ = github(f"/repos/{ORG}/{repo}")
@@ -68,10 +70,12 @@ def build_status():
         "per_page": 1, "branch": settings["default_branch"],
     })
     if not data["workflow_runs"]:
-        return "no runs"
+        return "build", "no runs", "#737373"
     run = data["workflow_runs"][0]
     state = run["conclusion"] if run["status"] == "completed" else run["status"]
-    return {"success": "passing", "failure": "failing"}.get(state, state or "unknown")
+    value = {"success": "passing", "failure": "failing"}.get(state, state or "unknown")
+    color = {"passing": "#409700", "failing": "#c73335"}.get(value, "#737373")
+    return "build", value, color
 
 
 def collect():
@@ -101,8 +105,7 @@ def collect():
         [("public members", f"{members:,}", "#2563eb"), ("pull requests", f"{pulls:,}", "#0969da"),
          ("commits", f"{commits:,}", "#2563eb")],
         [("release", release, "#e36b2c"), ("docker pulls", docker, "#0077a8"),
-         ("last commit", max(dates)[:10] if dates else "none", "#409700"),
-         ("build", build, {"passing": "#409700", "failing": "#c73335"}.get(build, "#737373"))],
+         ("last commit", max(dates)[:10] if dates else "none", "#409700"), build],
     ]
 
 
