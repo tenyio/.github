@@ -1,33 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="543" height="52" viewBox="0 0 543 52" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="585" height="52" viewBox="0 0 585 52" role="img">
 <title>tenyio public organization activity</title>
 <g font-family="Verdana, sans-serif" font-size="11" fill="#fff" text-anchor="middle">
-<rect x="90" y="0" width="112" height="22" fill="#525252"/>
-<rect x="202" y="0" width="21" height="22" fill="#2563eb"/>
-<text x="146.0" y="15">public members</text>
-<text x="212.5" y="15">0</text>
-<rect x="229" y="0" width="105" height="22" fill="#525252"/>
-<rect x="334" y="0" width="21" height="22" fill="#0969da"/>
-<text x="281.5" y="15">pull requests</text>
-<text x="344.5" y="15">0</text>
-<rect x="361" y="0" width="63" height="22" fill="#525252"/>
-<rect x="424" y="0" width="28" height="22" fill="#2563eb"/>
-<text x="392.5" y="15">commits</text>
-<text x="438.0" y="15">37</text>
+<rect x="111" y="0" width="112" height="22" fill="#525252"/>
+<rect x="223" y="0" width="21" height="22" fill="#2563eb"/>
+<text x="167.0" y="15">public members</text>
+<text x="233.5" y="15">0</text>
+<rect x="250" y="0" width="105" height="22" fill="#525252"/>
+<rect x="355" y="0" width="21" height="22" fill="#0969da"/>
+<text x="302.5" y="15">pull requests</text>
+<text x="365.5" y="15">0</text>
+<rect x="382" y="0" width="63" height="22" fill="#525252"/>
+<rect x="445" y="0" width="28" height="22" fill="#2563eb"/>
+<text x="413.5" y="15">commits</text>
+<text x="459.0" y="15">37</text>
 <rect x="0" y="28" width="63" height="22" fill="#525252"/>
-<rect x="63" y="28" width="42" height="22" fill="#737373"/>
+<rect x="63" y="28" width="56" height="22" fill="#e36b2c"/>
 <text x="31.5" y="43">release</text>
-<text x="84.0" y="43">none</text>
-<rect x="111" y="28" width="98" height="22" fill="#525252"/>
-<rect x="209" y="28" width="35" height="22" fill="#0077a8"/>
-<text x="160.0" y="43">docker pulls</text>
-<text x="226.5" y="43">177</text>
-<rect x="250" y="28" width="91" height="22" fill="#525252"/>
-<rect x="341" y="28" width="84" height="22" fill="#409700"/>
-<text x="295.5" y="43">last commit</text>
-<text x="383.0" y="43">2026-12-15</text>
-<rect x="431" y="28" width="49" height="22" fill="#525252"/>
-<rect x="480" y="28" width="63" height="22" fill="#737373"/>
-<text x="455.5" y="43">build</text>
-<text x="511.5" y="43">no runs</text>
+<text x="91.0" y="43">v1.0.2</text>
+<rect x="125" y="28" width="98" height="22" fill="#525252"/>
+<rect x="223" y="28" width="35" height="22" fill="#0077a8"/>
+<text x="174.0" y="43">docker pulls</text>
+<text x="240.5" y="43">177</text>
+<rect x="264" y="28" width="91" height="22" fill="#525252"/>
+<rect x="355" y="28" width="84" height="22" fill="#409700"/>
+<text x="309.5" y="43">last commit</text>
+<text x="397.0" y="43">2026-12-15</text>
+<rect x="445" y="28" width="49" height="22" fill="#525252"/>
+<rect x="494" y="28" width="91" height="22" fill="#737373"/>
+<text x="469.5" y="43">build</text>
+<text x="539.5" y="43">in_progress</text>
 </g>
 </svg>
