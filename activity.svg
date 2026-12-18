@@ -8,7 +8,7 @@
 <rect x="125" y="0" width="98" height="22" fill="#525252"/>
 <rect x="223" y="0" width="35" height="22" fill="#0077a8"/>
 <text x="174.0" y="15">docker pulls</text>
-<text x="240.5" y="15">295</text>
+<text x="240.5" y="15">296</text>
 <rect x="264" y="0" width="91" height="22" fill="#525252"/>
 <rect x="355" y="0" width="84" height="22" fill="#409700"/>
 <text x="309.5" y="15">last commit</text>
