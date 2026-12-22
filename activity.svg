@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="550" height="22" viewBox="0 0 550 22" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="522" height="22" viewBox="0 0 522 22" role="img">
 <title>tenyio public organization activity</title>
 <g font-family="Verdana, sans-serif" font-size="11" fill="#fff" text-anchor="middle">
 <rect x="0" y="0" width="63" height="22" fill="#525252"/>
 <rect x="63" y="0" width="56" height="22" fill="#e36b2c"/>
 <text x="31.5" y="15">release</text>
-<text x="91.0" y="15">v0.0.2</text>
+<text x="91.0" y="15">v0.0.3</text>
 <rect x="125" y="0" width="98" height="22" fill="#525252"/>
 <rect x="223" y="0" width="35" height="22" fill="#0077a8"/>
 <text x="174.0" y="15">docker pulls</text>
-<text x="240.5" y="15">542</text>
+<text x="240.5" y="15">587</text>
 <rect x="264" y="0" width="91" height="22" fill="#525252"/>
-<rect x="355" y="0" width="77" height="22" fill="#409700"/>
+<rect x="355" y="0" width="49" height="22" fill="#409700"/>
 <text x="309.5" y="15">last commit</text>
-<text x="393.5" y="15">yesterday</text>
-<rect x="438" y="0" width="49" height="22" fill="#525252"/>
-<rect x="487" y="0" width="63" height="22" fill="#409700"/>
-<text x="462.5" y="15">build</text>
-<text x="518.5" y="15">passing</text>
+<text x="379.5" y="15">today</text>
+<rect x="410" y="0" width="49" height="22" fill="#525252"/>
+<rect x="459" y="0" width="63" height="22" fill="#409700"/>
+<text x="434.5" y="15">build</text>
+<text x="490.5" y="15">passing</text>
 </g>
 </svg>
